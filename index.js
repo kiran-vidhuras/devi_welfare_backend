@@ -21,6 +21,7 @@ const galleryRoutes = require("./routes/galleryRoute");
 const blogRoutes = require("./routes/blogRoute");
 const eventRoutes = require("./routes/eventRoute");
 const teamRoutes = require("./routes/teamRoute");
+const volunteers = require("./routes/volunteerRoute");
 
 // DB Connection
 mongoose
@@ -47,6 +48,8 @@ app.use("/api/blogs", blogRoutes);
 app.use("/api/events", eventRoutes);
 
 app.use("/api/team", teamRoutes);
+
+app.use("/api/volunteers", volunteers);
 
 // Start Server
 const PORT = process.env.PORT || 5000;

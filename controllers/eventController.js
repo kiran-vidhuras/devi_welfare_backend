@@ -41,6 +41,23 @@ exports.getEvents = async (req, res) => {
   }
 };
 
+// @desc Get single Event by ID
+// @route GET /api/events/:id
+// @access Public
+exports.getEventById = async (req, res) => {
+  try {
+    const event = await Event.findById(req.params.id);
+
+    if (!event) {
+      return res.status(404).json({ message: "Event not found" });
+    }
+
+    res.json(event);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching event", error });
+  }
+};
+
 exports.updateEvent = async (req, res) => {
   try {
     const { title, description, year, removeImages } = req.body;

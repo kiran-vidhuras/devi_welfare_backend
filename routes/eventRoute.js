@@ -5,6 +5,7 @@ const {
   getEvents,
   updateEvent,
   deleteEvent,
+  getEventById,
 } = require("../controllers/eventController");
 const upload = require("../middleware/upload");
 const { protect } = require("../middleware/authMiddleware");
@@ -13,6 +14,7 @@ const { protect } = require("../middleware/authMiddleware");
 // router.post("/", protect, upload.array("images", 10), createEvent);
 router.post("/", protect, upload.array("images", 5), createEvent);
 router.get("/", getEvents);
+router.get("/:id", getEventById);
 router.put("/:id", protect, upload.array("images", 5), updateEvent);
 // router.delete("/:id", protect, deleteEvent);
 router.delete("/:id", protect, upload.array("images", 5), deleteEvent);
